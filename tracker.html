@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Work Hours Tracker</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<link rel="stylesheet" href="./styles.css"
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <h1><i class="ti ti-clock" aria-hidden="true" style="font-size:18px;vertical-align:-2px;margin-right:6px"></i>Hours tracker</h1>
+    <div class="toggle-row">
+      <span>Time format</span>
+      <div class="toggle">
+        <button class="active" id="btn12" onclick="setFormat(12)">12 hr</button>
+        <button id="btn24" onclick="setFormat(24)">24 hr</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="pay-period-bar">
+    <div>
+      <div class="label">Pay period</div>
+      <div class="value" id="period-label">—</div>
+      <div class="sub">Sat 9:45 pm – next Sat 9:45 pm</div>
+    </div>
+    <div class="nav-btns">
+      <button onclick="shiftPeriod(-1)" title="Previous period"><i class="ti ti-chevron-left" aria-hidden="true"></i></button>
+      <button onclick="shiftPeriod(0)" style="font-size:11px;padding:5px 12px">Today</button>
+      <button onclick="shiftPeriod(1)" title="Next period"><i class="ti ti-chevron-right" aria-hidden="true"></i></button>
+    </div>
+  </div>
+
+  <div class="target-row">
+    <label for="targetHrs"><i class="ti ti-target" aria-hidden="true" style="font-size:15px;vertical-align:-2px;margin-right:4px"></i>Target hours/week</label>
+    <input type="number" id="targetHrs" value="40" min="0" max="80" step="0.5">
+    <span class="hint">Set to 0 to disable target tracking</span>
+  </div>
+
+  <div id="days-container"></div>
+
+  <button class="calc-btn" onclick="calculate()">
+    <i class="ti ti-calculator" aria-hidden="true" style="font-size:16px;vertical-align:-2px;margin-right:6px"></i>
+    Calculate totals
+  </button>
+
+  <div id="stats-wrap" style="display:none">
+    <div class="stats-grid" id="stats"></div>
+  </div>
+
+  <div class="break-info">
+    <strong>Idaho break rules (applied automatically per shift):</strong><br>
+    Under 3 hrs → no deduction &nbsp;·&nbsp;
+    3–5 hrs → no deduction (two 10-min paid breaks included) &nbsp;·&nbsp;
+    6–8 hrs → 30 min unpaid meal deducted &nbsp;·&nbsp;
+    Exactly 30 min extra over 8 hrs → deduction waived &nbsp;·&nbsp;
+    Beyond 8h 30m → additional 30-min meal per 4 extra hours.<br>
+    Use the <strong>break button</strong> on each entry if your end time already excludes your lunch break.
+  </div>
+
+  <div class="period-section">
+    <h3>Pay period calendar</h3>
+    <div id="period-list"></div>
+  </div>
+
+</div>
+
+
+</body>
+<script src="./script.js"></script>
+</html>

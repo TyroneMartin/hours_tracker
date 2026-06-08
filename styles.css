@@ -1,0 +1,406 @@
+ *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --color-bg-primary: #ffffff;
+      --color-bg-secondary: #f5f5f0;
+      --color-bg-tertiary: #ebebeb;
+      --color-text-primary: #1a1a1a;
+      --color-text-secondary: #666660;
+      --color-text-tertiary: #999994;
+      --color-border-light: rgba(0,0,0,0.10);
+      --color-border-medium: rgba(0,0,0,0.20);
+      --color-border-strong: rgba(0,0,0,0.30);
+      --color-green-bg: #EAF3DE;
+      --color-green-border: #97C459;
+      --color-green-text: #3B6D11;
+      --color-blue-bg: #E6F1FB;
+      --color-blue-border: #85B7EB;
+      --color-blue-text: #185FA5;
+      --color-red-text: #A32D2D;
+      --color-amber-text: #854F0B;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-bg-primary: #1e1e1c;
+        --color-bg-secondary: #2a2a28;
+        --color-bg-tertiary: #333330;
+        --color-text-primary: #f0ede8;
+        --color-text-secondary: #a8a49e;
+        --color-text-tertiary: #6e6b66;
+        --color-border-light: rgba(255,255,255,0.10);
+        --color-border-medium: rgba(255,255,255,0.18);
+        --color-border-strong: rgba(255,255,255,0.28);
+        --color-green-bg: #173404;
+        --color-green-border: #3B6D11;
+        --color-green-text: #C0DD97;
+        --color-blue-bg: #042C53;
+        --color-blue-border: #185FA5;
+        --color-blue-text: #B5D4F4;
+        --color-red-text: #F09595;
+        --color-amber-text: #FAC775;
+      }
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+      color: var(--color-text-primary);
+      background: var(--color-bg-tertiary);
+      min-height: 100vh;
+      padding: 1.5rem 1rem;
+    }
+
+    .app {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* ── Header ── */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .header h1 {
+      font-size: 20px;
+      font-weight: 500;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--color-text-secondary);
+    }
+    .toggle {
+      display: flex;
+      background: var(--color-bg-secondary);
+      border: 0.5px solid var(--color-border-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .toggle button {
+      padding: 5px 14px;
+      font-size: 12px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--color-text-secondary);
+      transition: all .15s;
+      font-family: inherit;
+    }
+    .toggle button.active {
+      background: var(--color-bg-primary);
+      color: var(--color-text-primary);
+      font-weight: 500;
+    }
+
+    /* ── Cards ── */
+    .card {
+      background: var(--color-bg-primary);
+      border: 0.5px solid var(--color-border-light);
+      border-radius: var(--radius-lg);
+      padding: .875rem 1rem;
+      margin-bottom: .75rem;
+    }
+
+    /* ── Pay period bar ── */
+    .pay-period-bar {
+      background: var(--color-bg-primary);
+      border: 0.5px solid var(--color-border-light);
+      border-radius: var(--radius-lg);
+      padding: .75rem 1rem;
+      margin-bottom: .875rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pay-period-bar .label {
+      font-size: 11px;
+      color: var(--color-text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      margin-bottom: 3px;
+    }
+    .pay-period-bar .value {
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .pay-period-bar .sub {
+      font-size: 11px;
+      color: var(--color-text-tertiary);
+      margin-top: 1px;
+    }
+    .nav-btns {
+      display: flex;
+      gap: 4px;
+    }
+    .nav-btns button {
+      padding: 5px 10px;
+      font-size: 13px;
+      background: none;
+      border: 0.5px solid var(--color-border-medium);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      color: var(--color-text-secondary);
+      font-family: inherit;
+      transition: background .12s;
+    }
+    .nav-btns button:hover { background: var(--color-bg-secondary); }
+
+    /* ── Target row ── */
+    .target-row {
+      background: var(--color-bg-primary);
+      border: 0.5px solid var(--color-border-light);
+      border-radius: var(--radius-lg);
+      padding: .75rem 1rem;
+      margin-bottom: .875rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .target-row label {
+      font-size: 13px;
+      color: var(--color-text-secondary);
+      white-space: nowrap;
+    }
+    .target-row input[type=number] {
+      width: 72px;
+      font-size: 13px;
+      padding: 5px 8px;
+      border-radius: var(--radius-md);
+      border: 0.5px solid var(--color-border-medium);
+      background: var(--color-bg-secondary);
+      color: var(--color-text-primary);
+      font-family: inherit;
+    }
+    .target-row .hint {
+      font-size: 12px;
+      color: var(--color-text-tertiary);
+    }
+
+    /* ── Day cards ── */
+    .day-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: .625rem;
+    }
+    .day-name {
+      font-weight: 500;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .day-badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: var(--radius-md);
+      background: var(--color-bg-secondary);
+      color: var(--color-text-secondary);
+    }
+    .day-total {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-text-secondary);
+    }
+    .entries {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: .5rem;
+    }
+
+    /* ── Entry row ── */
+    .entry-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .entry-row input[type=text] {
+      width: 88px;
+      font-size: 13px;
+      padding: 5px 8px;
+      border-radius: var(--radius-md);
+      border: 0.5px solid var(--color-border-medium);
+      background: var(--color-bg-secondary);
+      color: var(--color-text-primary);
+      font-family: inherit;
+      transition: border-color .12s;
+    }
+    .entry-row input[type=text]:focus {
+      outline: none;
+      border-color: var(--color-border-strong);
+    }
+    .entry-row input[type=text].invalid {
+      border-color: #E24B4A;
+    }
+    .sep {
+      color: var(--color-text-tertiary);
+      font-size: 13px;
+    }
+
+    /* ── Break badge ── */
+    .break-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: var(--radius-md);
+      border: 0.5px solid var(--color-border-light);
+      background: var(--color-bg-secondary);
+      color: var(--color-text-tertiary);
+      user-select: none;
+      transition: all .15s;
+      white-space: nowrap;
+    }
+    .break-badge.clickable {
+      cursor: pointer;
+      color: var(--color-blue-text);
+      background: var(--color-blue-bg);
+      border-color: var(--color-blue-border);
+    }
+    .break-badge.clickable:hover { opacity: .85; }
+    .break-badge.included {
+      color: var(--color-green-text);
+      background: var(--color-green-bg);
+      border-color: var(--color-green-border);
+    }
+
+    /* ── Buttons ── */
+    .remove-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--color-text-tertiary);
+      font-size: 16px;
+      padding: 3px 6px;
+      border-radius: var(--radius-md);
+      line-height: 1;
+      transition: all .12s;
+    }
+    .remove-btn:hover {
+      background: var(--color-bg-secondary);
+      color: #E24B4A;
+    }
+    .add-entry-btn {
+      font-size: 12px;
+      padding: 4px 10px;
+      background: none;
+      border: 0.5px dashed var(--color-border-medium);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      color: var(--color-text-secondary);
+      font-family: inherit;
+      transition: background .12s;
+    }
+    .add-entry-btn:hover { background: var(--color-bg-secondary); }
+
+    /* ── Calculate button ── */
+    .calc-btn {
+      width: 100%;
+      padding: .75rem;
+      font-size: 15px;
+      font-weight: 500;
+      background: var(--color-bg-primary);
+      border: 0.5px solid var(--color-border-strong);
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      margin-bottom: 1rem;
+      font-family: inherit;
+      color: var(--color-text-primary);
+      transition: all .15s;
+    }
+    .calc-btn:hover { background: var(--color-bg-secondary); }
+    .calc-btn:active { transform: scale(.99); }
+
+    /* ── Stats grid ── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-bottom: 1rem;
+    }
+    .stat-card {
+      background: var(--color-bg-secondary);
+      border-radius: var(--radius-md);
+      padding: .875rem;
+      text-align: center;
+    }
+    .stat-label {
+      font-size: 11px;
+      color: var(--color-text-secondary);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      margin-bottom: 6px;
+    }
+    .stat-value {
+      font-size: 20px;
+      font-weight: 500;
+    }
+    .stat-value.good { color: var(--color-green-text); }
+    .stat-value.warn { color: var(--color-amber-text); }
+    .stat-value.bad  { color: var(--color-red-text); }
+
+    /* ── Break info box ── */
+    .break-info {
+      background: var(--color-bg-primary);
+      border: 0.5px solid var(--color-border-light);
+      border-radius: var(--radius-lg);
+      padding: .875rem 1rem;
+      margin-bottom: 1rem;
+      font-size: 12px;
+      color: var(--color-text-secondary);
+      line-height: 1.7;
+    }
+    .break-info strong { color: var(--color-text-primary); font-weight: 500; }
+
+    /* ── Period list ── */
+    .period-section {
+      background: var(--color-bg-primary);
+      border: 0.5px solid var(--color-border-light);
+      border-radius: var(--radius-lg);
+      padding: .875rem 1rem;
+    }
+    .period-section h3 {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--color-text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      margin-bottom: .625rem;
+    }
+    .period-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 6px 0;
+      border-bottom: 0.5px solid var(--color-border-light);
+      cursor: pointer;
+      transition: color .1s;
+    }
+    .period-item:last-child { border-bottom: none; }
+    .period-item:hover .range { color: var(--color-text-primary); }
+    .period-item .range { color: var(--color-text-secondary); }
+    .period-item.current .range { color: var(--color-text-primary); font-weight: 500; }
+    .period-item.selected .range { text-decoration: underline; }
+    .curr-badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: var(--radius-md);
+      background: var(--color-green-bg);
+      color: var(--color-green-text);
+    }
